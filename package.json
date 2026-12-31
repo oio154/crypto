@@ -1,5 +1,20 @@
 {
-  "dependencies": {
-    "typescript": "^7.1.2"
+  "name": "crypto-local",
+  "private": true,
+  "scripts": {
+    "clean": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item dist -Recurse -Force }\"",
+    "ts:dev": "tsc -p tsconfig.dev.json",
+    "ts:watch": "tsc -p tsconfig.dev.json --watch",
+    "ts:prod": "tsc -p tsconfig.json",
+    "css:dev": "sass src/styles.scss:dist/styles.css",
+    "css:watch": "sass --watch src/styles.scss:dist/styles.css",
+    "css:prod": "sass --no-source-map --style=compressed src/styles.scss:dist/styles.css",
+    "build:dev": "npm run clean && npm run ts:dev && npm run css:dev",
+    "build:prod": "npm run clean && npm run ts:prod && npm run css:prod",
+    "dev": "powershell -NoProfile -Command \"$ts = Start-Job -ScriptBlock { Set-Location $using:PWD; npx tsc -p tsconfig.dev.json --watch }; $css = Start-Job -ScriptBlock { Set-Location $using:PWD; npx sass --watch src/styles.scss:dist/styles.css }; try { Receive-Job -Job $ts, $css -Wait } finally { Stop-Job -Job $ts, $css -ErrorAction SilentlyContinue; Remove-Job -Job $ts, $css -ErrorAction SilentlyContinue }\""
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "typescript": "^7.1.0"
   }
 }
