@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AES-GCM Cipher</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: .75rem; }
+    textarea, input { width: 100%; box-sizing: border-box; padding: .6rem; font: inherit; }
+    textarea { min-height: 120px; font-family: ui-monospace, monospace; }
+    .row { display: flex; gap: .5rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <textarea id="msg-input" placeholder="Tekst jawny albo Base64"></textarea>
+  <input id="msg-password" type="password" autocomplete="off" placeholder="Hasło (np. 10+ znaków)">
+  <div class="row">
+    <button id="btn-encrypt" type="button">Szyfruj</button>
+    <button id="btn-decrypt" type="button">Deszyfruj</button>
+    <button id="btn-copy" type="button">Kopiuj wynik</button>
+  </div>
+  <textarea id="msg-output" readonly placeholder="Wynik"></textarea>
+  <p id="msg-status" aria-live="polite"></p>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>
