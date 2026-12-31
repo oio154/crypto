@@ -38,6 +38,7 @@ encryptBtn.addEventListener("click", async () => {
 });
 decryptBtn.addEventListener("click", async () => {
     try {
+        outputEl.value = "";
         setBusy(true, "Deszyfrowanie...");
         outputEl.value = await decryptWithPassword(inputEl.value, passwordEl.value);
         statusEl.textContent = "Odszyfrowano.";
