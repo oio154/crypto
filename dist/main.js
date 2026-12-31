@@ -17,6 +17,15 @@ function setBusy(busy, label = "") {
     decryptBtn.disabled = busy;
     statusEl.textContent = label;
 }
+function loadCiphertextFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    const ciphertext = params.get("ciphertext") ?? "";
+    if (!ciphertext)
+        return;
+    inputEl.value = ciphertext;
+    statusEl.textContent = "Wczytano ciphertext z GET. Wpisz hasło i kliknij Deszyfruj.";
+}
+loadCiphertextFromQuery();
 function formatError(err) {
     if (err instanceof DOMException && err.name === "OperationError") {
         return "Błędne hasło lub uszkodzony szyfrogram.";
