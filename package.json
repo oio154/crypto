@@ -16,5 +16,9 @@
   "devDependencies": {
     "sass": "^1.80.0",
     "typescript": "^7.1.0"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
